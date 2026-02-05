@@ -1,0 +1,22 @@
+<h1 class="text-2xl font-bold mb-4">Available Shows for <%= @movie.title %></h1>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+  <% @shows.each do |show| %>
+    <div class="p-4 border border-gray-300 rounded-lg shadow-md bg-white">
+      <h3 class="text-lg font-semibold mb-1">
+        Show on <%= show.date.strftime("%B %d, %Y") %> at <%= show.time.strftime("%I:%M %p") %>
+      </h3>
+      <p class="text-sm text-gray-600">Seats Available: <%= show.available_seats %></p>
+      <p class="text-sm text-gray-600">Price: $<%= show.ticket_price %></p>
+      <p class="text-sm text-gray-600 font-medium">Screen: <%= show.screen.name %> - <%= show.screen.location %></p>  <!-- Added screen details -->
+
+      <% if show.available_seats > 0 %>
+        <%= link_to "🎟️ Book Ticket", 
+                    new_movie_show_ticket_path(@movie, show), 
+                    class: "mt-2 inline-block px-4 py-2 bg-green-600 text-black font-semibold rounded-lg shadow-md hover:bg-green-700 transition duration-300" %>
+      <% else %>
+        <p class="text-red-500 font-bold">Sold Out</p>
+      <% end %>
+    </div>
+  <% end %>
+</div>

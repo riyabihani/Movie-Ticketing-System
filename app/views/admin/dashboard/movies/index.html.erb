@@ -1,0 +1,71 @@
+<!-- Add New Movie Button -->
+<div class="mb-4 flex justify-between items-center mt-4">
+  <div></div>
+  <%= link_to "Add New Movie", new_admin_dashboard_movie_path, 
+              class: "px-4 py-2 text-sm font-semibold text-white bg-blue-500 rounded-lg hover:bg-blue-600 transition" %>
+  <div></div>
+</div>
+
+<!-- Movies Table -->
+<div class="overflow-x-auto bg-white shadow-lg rounded-lg">
+  <table class="min-w-full border border-gray-300">
+    <thead class="bg-gray-100">
+      <tr>
+        <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 uppercase">Poster</th>
+        <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 uppercase">Title</th>
+        <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 uppercase">Description</th>
+        <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 uppercase">Release Date</th>
+        <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 uppercase">Rating</th>
+        <th class="px-4 py-2 text-center text-sm font-semibold text-gray-600 uppercase">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-200">
+      <% @movies.each do |movie| %>
+        <tr class="hover:bg-gray-50 transition duration-150">
+          
+          <!-- Poster Thumbnail -->
+          <td class="px-4 py-2 text-center">
+            <% if movie.poster.attached? && movie.poster.blob.persisted? %>
+              <%= image_tag movie.poster.variant(resize_to_limit: [120, 160]), 
+                            alt: movie.title, 
+                            class: "w-24 h-32 object-cover rounded-md border border-gray-300 shadow-md" %>
+            <% else %>
+              <p class="text-gray-500">No Poster</p>
+            <% end %>
+          </td>
+
+          <!-- Title -->
+          <td class="px-4 py-2 text-sm text-gray-700 font-medium"><%= movie.title %></td>
+
+          <!-- Description -->
+          <td class="px-4 py-2 text-sm text-gray-600"><%= truncate(movie.description, length: 50) %></td>
+
+          <!-- Release Date -->
+          <td class="px-4 py-2 text-sm text-gray-600">
+            <%= movie.release_date.strftime("%B %d, %Y") if movie.release_date %>
+          </td>
+
+          <!-- Rating -->
+          <td class="px-4 py-2 text-sm text-gray-600"><%= movie.rating %></td>
+
+          <!-- Actions -->
+          <td class="px-4 py-2 text-center space-x-2">
+            <!-- View Shows Button -->
+            <%= link_to "🎟 View Shows", 
+                        admin_dashboard_movie_shows_path(movie), 
+                        class: "px-3 py-1 text-xs font-semibold text-indigo-600 bg-indigo-100 rounded-lg hover:bg-indigo-200 transition" %>
+
+            <!-- Edit Button -->
+            <%= link_to "Edit", edit_admin_dashboard_movie_path(movie), 
+                        class: "px-3 py-1 text-xs font-semibold text-blue-600 bg-blue-100 rounded-lg hover:bg-blue-200 transition" %>
+
+            <!-- Delete Button -->
+            <%= button_to "Delete", admin_dashboard_movie_path(movie), method: :delete, 
+                        data: { confirm: "Are you sure?" },
+                        class: "px-3 py-1 text-xs font-semibold text-red-600 bg-red-100 rounded-lg hover:bg-red-200 transition" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

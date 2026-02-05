@@ -1,0 +1,53 @@
+<h2 class="text-lg font-bold text-gray-700 mb-4">My Tickets</h2>
+
+<table class="min-w-full border border-gray-300 bg-white shadow-lg rounded-lg">
+  <thead class="bg-gray-100">
+    <tr>
+      <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 uppercase">Movie</th>
+      <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 uppercase">Date</th>
+      <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 uppercase">Time</th>
+      <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 uppercase">Status</th>
+      <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 uppercase">Confirmation #</th>
+      <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 uppercase">Booked On</th>
+      <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 uppercase">Card Used</th>
+      <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600 uppercase">Actions</th>
+    </tr>
+  </thead>
+  <tbody class="divide-y divide-gray-200">
+    <% @tickets.each do |ticket| %>
+      <tr class="hover:bg-gray-50 transition duration-150">
+        <td class="px-4 py-2 text-sm text-gray-700 font-medium"><%= ticket.show.movie.title %></td>
+        <td class="px-4 py-2 text-sm text-gray-600"><%= ticket.show.date.strftime("%B %d, %Y") %></td>
+        <td class="px-4 py-2 text-sm text-gray-600"><%= ticket.show.time.strftime("%I:%M %p") %></td>
+        
+        <!-- Status with conditional coloring -->
+        <td class="px-4 py-2 text-sm font-semibold <%= ticket.status == 'Cancelled' ? 'text-red-600' : 'text-green-600' %>">
+          <%= ticket.status %>
+        </td>
+
+        <td class="px-4 py-2 text-sm text-gray-600 font-mono"><%= ticket.confirmation_number %></td>
+        <td class="px-4 py-2 text-sm text-gray-600"><%= ticket.created_at.strftime("%B %d, %Y %I:%M %p") %></td>
+        
+        <!-- Display Last 4 Digits of Credit Card or "Admin Booked" if Admin's Card -->
+        <td class="px-4 py-2 text-sm text-gray-600 font-mono">
+          <% if ticket.credit_card.present? %>
+            <% if ticket.credit_card.card_number == "4111111111111111" %> <!-- Check for admin's card -->
+              Admin Booked
+            <% else %>
+              **** **** **** <%= ticket.credit_card.card_number.last(4) %>
+            <% end %>
+          <% else %>
+            N/A
+          <% end %>
+        </td>
+
+        <!-- Cancel Button (Visible only if ticket is Booked) -->
+        <td class="px-4 py-2 text-sm text-gray-600">
+          <% if ticket.status == 'Booked' %>
+            <%= button_to 'Cancel', ticket_path(ticket), method: :patch, data: { confirm: 'Are you sure you want to cancel this ticket?' }, params: { ticket: { status: 'Cancelled' } }, class: "bg-red-600 hover:bg-red-700 text-white font-semibold py-1 px-3 rounded text-sm" %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

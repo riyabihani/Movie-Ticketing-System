@@ -1,0 +1,45 @@
+<section class="p-6 bg-white">
+  <!-- Horizontal Scroll Container -->
+  <div class="flex overflow-x-scroll space-x-6 p-4 scrollbar-hide">
+    <% @movies.each do |movie| %>
+      <div class="relative min-w-[200px] max-w-[200px] h-[300px] cursor-pointer transition-transform transform hover:scale-105 shadow-md rounded-lg bg-gray-50">
+        
+        <!-- Movie Poster (From Active Storage) -->
+          <% if movie.poster.attached? %>
+            <%= image_tag movie.poster.variant(resize_to_limit: [200, 300]), 
+                          alt: movie.title, 
+                          class: "w-full h-full object-cover rounded-lg" %>
+          <% else %>
+            <!-- Fallback Image if No Poster -->
+            <img src="https://via.placeholder.com/200x300?text=No+Poster"
+                 alt="<%= movie.title %>"
+                 class="w-full h-full object-cover rounded-lg">
+          <% end %>
+
+        <!-- Movie Title and Ticket Button -->
+        <div class="absolute bottom-0 left-0 w-full p-2 bg-white bg-opacity-80 backdrop-blur-md text-center">
+          <h3 class="text-gray-900 text-sm font-semibold truncate"><%= movie.title %></h3>
+
+          <!-- Conditional Book Ticket or Coming Soon -->
+          <% if movie.release_date <= Date.today %>
+            <%= link_to "Book Ticket 🎟️", movie_shows_path(movie), 
+                        class: "block text-center bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-1 px-3 mt-2 rounded-lg transition" %>
+          <% else %>
+            <p class="text-gray-600 text-sm mt-2">Coming Soon</p>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<!-- Tailwind Custom Styles -->
+<style>
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>

@@ -1,0 +1,22 @@
+<%= content_for :title, "Admin Dashboard" %>
+
+<div class="flex items-center justify-center min-h-screen bg-gray-100">
+  <div class="bg-white w-3/4 md:w-1/2 lg:w-1/3 p-12 rounded-lg shadow-xl text-center">
+    <h1 class="text-4xl font-bold text-gray-800 mb-8">Admin Dashboard</h1>
+    <nav>
+      <ul class="space-y-6">
+        <li>
+          <%= link_to 'Users', admin_dashboard_users_path, class: "block w-full px-8 py-4 bg-gray-500 text-white text-lg rounded-lg hover:bg-gray-600 transition" %>
+        </li>
+        <li>
+          <%= link_to 'Movies', admin_dashboard_movies_path, class: "block w-full px-8 py-4 bg-gray-500 text-white text-lg rounded-lg hover:bg-gray-600 transition" %>
+        </li>
+        <li>
+          <%= link_to 'Tickets', admin_dashboard_tickets_path, class: "block w-full px-8 py-4 bg-gray-500 text-white text-lg rounded-lg hover:bg-gray-600 transition" %>
+        </li>
+
+        <li><%= link_to 'Manage Screens', admin_dashboard_screens_path ,class: "block w-full px-8 py-4 bg-gray-500 text-white text-lg rounded-lg hover:bg-gray-600 transition"  %></li>
+      </ul>
+    </nav>
+  </div>
+</div>

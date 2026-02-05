@@ -1,0 +1,72 @@
+<h1 class="text-2xl font-bold mb-4">🎟 Book Ticket for <%= @show.movie.title %></h1>
+
+<p class="text-gray-600 mb-2">
+  <strong>Show Date:</strong> <%= @show.date.strftime("%B %d, %Y") %> at <%= @show.time.strftime("%I:%M %p") %>
+</p>
+<p class="text-gray-600 mb-2">
+  <strong>Seats Available:</strong> <%= @show.available_seats %>
+</p>
+<p class="text-gray-600 mb-4">
+  <strong>Price per Ticket:</strong> $<%= @show.ticket_price %>
+</p>
+
+<div class="bg-white p-6 rounded-lg shadow-md mt-6">
+  <h2 class="text-2xl font-bold mb-4">💳 Select a Payment Method</h2>
+
+  <% if current_user.credit_cards.any? %>
+    <%= form_with model: @ticket, url: movie_show_tickets_path(@show.movie, @show), local: true do |f| %>
+      <%= f.hidden_field :show_id, value: @show.id %>
+
+      <!-- Number of Tickets Input -->
+      <div class="mb-4">
+        <%= label_tag :quantity, "Number of Tickets" %>
+        <%= number_field_tag :quantity, 1, min: 1, max: @show.available_seats, class: "block w-full p-2 border rounded mb-4", id: "ticket-quantity" %>
+      </div>
+
+      <!-- Dynamic Price Display -->
+      <p class="text-xl font-semibold text-gray-700 mb-4">
+        Total Price: <span id="total-price">$<%= @show.ticket_price %></span>
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <% current_user.credit_cards.each do |card| %>
+          <label class="cursor-pointer">
+            <div class="bg-gray-100 p-4 rounded-lg shadow-md border border-gray-300 flex justify-between items-center hover:bg-gray-200 transition">
+              <div>
+                <p class="text-lg font-semibold">**** **** **** <%= card.card_number.last(4) %></p>
+                <p class="text-sm text-gray-600">Expiry: <%= card.expiry_date %></p>
+              </div>
+              <%= radio_button_tag :credit_card_id, card.id, false, class: "h-5 w-5 text-blue-500" %>
+            </div>
+          </label>
+        <% end %>
+      </div>
+
+      <div class="mt-6">
+        <%= f.hidden_field :status, value: "Booked" %>
+        <%= f.submit "Confirm Booking", class: "w-full px-4 py-2 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition" %>
+      </div>
+    <% end %>
+
+  <% else %>
+    <p class="text-gray-600 mb-4">You have no saved cards. Please add one before booking.</p>
+  <% end %>
+
+  <div class="mt-6 text-center">
+    <%= link_to "➕ Add New Card", new_credit_card_path, class: "bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-lg font-semibold transition" %>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const quantityInput = document.getElementById('ticket-quantity');
+    const totalPrice = document.getElementById('total-price');
+    const ticketPrice = <%= @show.ticket_price %>;
+
+    quantityInput.addEventListener('input', function() {
+      const quantity = parseInt(quantityInput.value) || 1;
+      const total = (ticketPrice * quantity).toFixed(2);
+      totalPrice.textContent = `$${total}`;
+    });
+  });
+</script>

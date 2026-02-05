@@ -1,0 +1,33 @@
+<nav class="bg-blue-600 p-4 shadow-md">
+  <div class="container mx-auto flex justify-between items-center">
+    
+    <!-- Logo -->
+    <a href="<%= current_user&.admin? ? admin_dashboard_path : root_path %>" 
+       class="text-lg font-bold text-white flex items-center space-x-2">
+      🎬 <span>Movie Ticketing</span>
+    </a>
+
+    <!-- Right-side Links -->
+    <div class="flex space-x-6 items-center">
+      <% if logged_in? %>
+        <span class="text-white text-sm font-medium">Hello, <%= current_user.name %>!</span>
+
+        <% if !current_user.admin? %>
+          <%= link_to "My Tickets", tickets_path, 
+                      class: "bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm transition" %>
+
+
+        <% end %>
+
+        <%= link_to "My Profile", profile_path, 
+                    class: "bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-sm transition" %>
+                    
+        <%= link_to "Logout", logout_path, method: :delete, 
+                    class: "bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md text-sm transition" %>
+      <% else %>
+        <%= link_to "Login", login_path, class: "text-white hover:underline text-sm" %>
+        <%= link_to "Sign Up", signup_path, class: "text-white hover:underline text-sm" %>
+      <% end %>
+    </div>
+  </div>
+</nav>

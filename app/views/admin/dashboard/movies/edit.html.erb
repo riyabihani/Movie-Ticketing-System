@@ -1,0 +1,68 @@
+<h1 class="text-3xl font-bold mb-6">Edit Movie</h1>
+
+<%= form_with model: @movie, url: admin_dashboard_movie_path(@movie), method: :patch, local: true, multipart: true, class: "space-y-4 bg-white shadow-lg rounded-lg p-6" do |f| %>
+
+  <!-- Display Validation Errors -->
+  <% if @movie.errors.any? %>
+    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4">
+      <p class="font-bold">Oops! Something went wrong:</p>
+      <ul class="list-disc pl-5">
+        <% @movie.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- Title -->
+  <div>
+    <%= f.label :title, class: "block text-sm font-medium text-gray-700" %>
+    <%= f.text_field :title, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm" %>
+  </div>
+
+  <!-- Description -->
+  <div>
+    <%= f.label :description, class: "block text-sm font-medium text-gray-700" %>
+    <%= f.text_area :description, rows: 4, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm" %>
+  </div>
+
+  <!-- Release Date -->
+  <div>
+    <%= f.label :release_date, class: "block text-sm font-medium text-gray-700" %>
+    <%= f.date_field :release_date, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm" %>
+  </div>
+
+  <!-- Rating -->
+  <div>
+    <%= f.label :rating, "Rating (e.g. PG, R, etc.)", class: "block text-sm font-medium text-gray-700" %>
+    <%= f.text_field :rating, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm" %>
+  </div>
+
+  <!-- Poster Preview -->
+  <div class="mt-4">
+    <%= f.label :poster, "Movie Poster", class: "block text-sm font-medium text-gray-700" %>
+    <% if @movie.poster && @movie.poster.attached? && @movie.poster.blob.persisted? %>
+      <div class="mb-3">
+        <%= image_tag @movie.poster.variant(resize_to_limit: [120, 160]), 
+                      alt: @movie.title, 
+                      class: "w-32 h-40 object-cover rounded-md border border-gray-300 shadow-md" %>
+      </div>
+    <% else %>
+      <p class="text-gray-500 mb-2">No poster uploaded.</p>
+    <% end %>
+    <%= f.file_field :poster, accept: "image/jpeg,image/png,image/webp", class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm" %>
+  </div>
+
+  <!-- Submit Button -->
+  <div class="mt-6">
+    <%= f.submit "Update Movie", 
+                 class: "px-5 py-2 bg-indigo-600 text-white font-bold uppercase rounded-lg shadow-md hover:bg-indigo-700 transition-all" %>
+  </div>
+
+<% end %>
+
+<!-- Back to Movie List Button -->
+<div class="mt-6">
+  <%= link_to "Back to Movies", admin_dashboard_movies_path, 
+              class: "inline-block px-4 py-2 text-sm font-semibold text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300 transition" %>
+</div>

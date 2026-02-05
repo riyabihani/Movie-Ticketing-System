@@ -1,0 +1,34 @@
+<h1 class="text-2xl font-bold mb-4">Edit Show for <%= @show.movie.title %></h1>
+
+<%= form_with model: @show, 
+              url: admin_dashboard_movie_show_path(@movie, @show), 
+              method: :patch, 
+              local: true do |f| %>
+
+  <div class="mb-4">
+    <%= f.label :screen_id, "Select Screen", class: "block text-sm font-medium text-gray-700" %>
+    <%= f.collection_select :screen_id, Screen.all, :id, :name, { prompt: "Choose a Screen" }, class: "mt-1 block w-full rounded-md border-gray-300" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :date, "Show Date", class: "block text-sm font-medium text-gray-700" %>
+    <%= f.date_field :date, value: @show.date, class: "mt-1 block w-full rounded-md border-gray-300" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :time, "Show Time", class: "block text-sm font-medium text-gray-700" %>
+    <%= f.time_field :time, value: @show.time, class: "mt-1 block w-full rounded-md border-gray-300" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :seats_available, "Seats Available", class: "block text-sm font-medium text-gray-700" %>
+    <%= f.number_field :seats_available, value: @show.seats_available, class: "mt-1 block w-full rounded-md border-gray-300" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :ticket_price, "Ticket Price ($)", class: "block text-sm font-medium text-gray-700" %>
+    <%= f.number_field :ticket_price, value: @show.ticket_price, step: 0.01, class: "mt-1 block w-full rounded-md border-gray-300" %>
+  </div>
+
+  <%= f.submit "Update Show", class: "px-4 py-2 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700" %>
+<% end %>

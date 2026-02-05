@@ -1,0 +1,35 @@
+<h1 class="text-2xl font-bold mb-4 text-center">Add New Ticket</h1>
+
+<div class="w-full max-w-lg mx-auto p-6 bg-white rounded-lg shadow-md">
+  <% if flash[:alert] %>
+    <div class="bg-red-100 text-red-700 px-4 py-2 mb-4 rounded">
+      <%= flash[:alert] %>
+    </div>
+  <% end %>
+
+  <%= form_with(model: @ticket, url: admin_dashboard_tickets_path, method: :post, local: true, class: "space-y-4") do |f| %>
+
+    <div>
+      <%= f.label :user_id, "Select User", class: "block text-sm font-medium text-gray-700" %>
+      <%= f.collection_select :user_id, User.all, :id, :name, { prompt: "Choose a user" }, class: "w-full p-2 border rounded-md" %>
+    </div>
+
+    <div>
+      <%= f.label :show_id, "Select Movie & Showtime", class: "block text-sm font-medium text-gray-700" %>
+      <%= f.collection_select :show_id, Show.includes(:movie).all, :id, ->(show) { "#{show.movie.title} - #{show.date.strftime('%B %d, %Y')} at #{show.time.strftime('%I:%M %p')}" }, { prompt: "Choose a movie & showtime" }, class: "w-full p-2 border rounded-md" %>
+    </div>
+
+    <div>
+      <%= f.label :status, "Ticket Status", class: "block text-sm font-medium text-gray-700" %>
+      <%= f.select :status, ["Booked", "Cancelled"], {}, class: "w-full p-2 border rounded-md" %>
+    </div>
+    
+
+
+    <%= f.submit "Create Ticket", class: "w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-md" %>
+  <% end %>
+
+  <p class="text-sm text-center text-gray-600 mt-4">
+    <%= link_to "Back to Tickets", admin_dashboard_tickets_path, class: "text-blue-500 hover:underline" %>
+  </p>
+</div>

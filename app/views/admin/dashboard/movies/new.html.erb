@@ -1,0 +1,69 @@
+<h1 class="text-3xl font-bold mb-6">Add New Movie</h1>
+
+<%= form_with model: @movie, url: admin_dashboard_movies_path, local: true, multipart: true, class: "space-y-4 bg-white shadow-lg rounded-lg p-6" do |f| %>
+
+  <!-- Display Validation Errors -->
+  <% if @movie.errors.any? %>
+    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4">
+      <p class="font-bold">Oops! Something went wrong:</p>
+      <ul class="list-disc pl-5">
+        <% @movie.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- Title -->
+  <div>
+    <%= f.label :title, class: "block text-sm font-medium text-gray-700" %>
+    <%= f.text_field :title, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm" %>
+  </div>
+
+  <!-- Genre -->
+  <div>
+    <%= f.label :genre, class: "block text-sm font-medium text-gray-700" %>
+    <%= f.text_field :genre, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm" %>
+  </div>
+
+  <!-- Duration -->
+  <div>
+    <%= f.label :duration, "Duration (minutes)", class: "block text-sm font-medium text-gray-700" %>
+    <%= f.number_field :duration, min: 1, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm" %>
+  </div>
+
+  <!-- Language -->
+  <div>
+    <%= f.label :language, class: "block text-sm font-medium text-gray-700" %>
+    <%= f.text_field :language, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm" %>
+  </div>
+  <!-- Language -->
+  <div>
+  <%= f.label :description, "Movie Description", class: "block text-sm font-medium text-gray-700" %>
+  <%= f.text_area :description, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm", rows: 4 %>
+</div>
+
+  <!-- Rating -->
+  <div>
+    <%= f.label :rating, "Rating (e.g. PG, R, etc.)", class: "block text-sm font-medium text-gray-700" %>
+    <%= f.text_field :rating, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm" %>
+  </div>
+
+  <!-- Release Date -->
+  <div>
+    <%= f.label :release_date, class: "block text-sm font-medium text-gray-700" %>
+    <%= f.date_field :release_date, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm" %>
+  </div>
+
+  <!-- Poster -->
+  <div>
+    <%= f.label :poster, "Movie Poster (JPEG/PNG, max 5MB)", class: "block text-sm font-medium text-gray-700" %>
+    <%= f.file_field :poster, accept: "image/jpeg,image/png,image/webp", class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm" %>
+  </div>
+
+  <!-- Submit Button -->
+  <div class="mt-4">
+    <%= f.submit "Add Movie", class: "px-5 py-2 bg-indigo-600 text-white font-bold uppercase rounded-lg shadow-md hover:bg-indigo-700 transition-all duration-300" %>
+  </div>
+
+<% end %>

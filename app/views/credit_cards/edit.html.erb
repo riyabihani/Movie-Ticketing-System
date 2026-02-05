@@ -1,0 +1,27 @@
+<h1 class="text-2xl font-bold mb-4">Edit Credit Card</h1>
+
+<div class="bg-white p-6 rounded-lg shadow-md border border-gray-200 max-w-md">
+  <%= form_with model: @credit_card, url: credit_card_path(@credit_card), method: :patch, local: true do |f| %>
+    
+    <div class="mb-4">
+      <%= f.label :card_number, "Card Number", class: "block text-gray-700 font-medium" %>
+      <%= f.text_field :card_number, class: "w-full p-2 border rounded-lg" %>
+    </div>
+
+    <div class="mb-4">
+      <%= f.label :expiry_date, "Expiry Date (MM/YY)", class: "block text-gray-700 font-medium" %>
+      <%= f.text_field :expiry_date, class: "w-full p-2 border rounded-lg" %>
+    </div>
+
+    <div class="mb-4">
+      <%= f.label :cvv, "CVV", class: "block text-gray-700 font-medium" %>
+      <%= f.text_field :cvv, class: "w-full p-2 border rounded-lg" %>
+    </div>
+
+    <div class="flex space-x-4">
+      <%= f.submit "Update Card", class: "bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-lg font-semibold transition" %>
+      <%= link_to "Back", profile_path, class: "bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-md text-lg font-semibold transition" %>
+    </div>
+
+  <% end %>
+</div>

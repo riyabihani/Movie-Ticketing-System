@@ -1,0 +1,17 @@
+<h1>All Tickets</h1>
+<table>
+  <tr>
+    <th>ID</th>
+    <th>User</th>
+    <th>Movie</th>
+    <th>Showtime</th>
+  </tr>
+  <% @tickets.each do |ticket| %>
+    <tr>
+      <td><%= ticket.id %></td>
+      <td><%= ticket.user.name %></td>
+      <td><%= ticket.movie.title %></td>
+      <td><%= ticket.showtime %></td>
+    </tr>
+  <% end %>
+</table>
